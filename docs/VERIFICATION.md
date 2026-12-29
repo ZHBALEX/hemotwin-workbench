@@ -6,11 +6,11 @@ This record covers software behavior in the research demo. It does not establish
 
 ## Automated checks
 
-`node --test tests/*.test.mjs`: **18 passed, 0 failed** (10 numerical/contract checks and 8 clinical-display data checks).
+`node --test tests/*.test.mjs`: **19 passed, 0 failed** (10 numerical/contract checks and 9 clinical-display data checks).
 
 Coverage includes the no-loss equilibrium, remaining-plus-lost volume conservation, stopping loss without restoring volume, finite outputs, the teaching model's termination envelope, missing ABP intervals, null preservation, result-contract validation, metadata filtering, and invalid numerical inputs.
 
-The eight display checks cover the report’s readable point values, missing history, nested authored intervals, the ABP-restoration fixture, CO consistency outside the reference figure, missing model outputs, no extrapolation outside supplied times, and invalid import rejection.
+The nine display checks cover the report’s readable point values, missing history, nested authored intervals, the ABP-restoration fixture, CO consistency outside the reference figure, missing model outputs, no extrapolation outside supplied times, invalid import rejection, and not backdating a model-stop event into an earlier replay frame.
 
 `python -m unittest discover -s tests -p 'test_backend.py' -v`: **7 passed, 0 failed**.
 
@@ -25,6 +25,13 @@ The v0.2 dashboard was opened on GitHub Pages and inspected visually against the
 - Restoring ABP switches to the authored recovery snapshot: pressure appears, the stage shares change and intervals narrow.
 - Clicking CO opens its definition and exact value (5.664 in the restored fixture).
 - Reverting to ABP loss restores the report-reference display.
+- Downloading the clinical JSON template and importing that same file succeeds, with a visible provenance/time entry.
+- Imported and built-in clinical snapshots save into the same history table and compare all eight quantities.
+- The parameter inspector is on the right. Changing a numeric input also updates its slider and marks the plotted result stale; running updates the result.
+- The numerical-result dashboard withholds RR, probability, interval and oxygen fields that the solver does not supply.
+- Saving a numerical replay at 00:00 and opening that record restores 00:00.
+- Editing the MAP upper axis limit changes the SVG tick labels; resetting restores automatic axes.
+- Chinese and English dashboard controls were exercised.
 
 ## Earlier v0.1 numerical-workbench checks
 

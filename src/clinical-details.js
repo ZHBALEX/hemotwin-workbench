@@ -1,5 +1,5 @@
 /** Definitions are available on demand, while all required fields remain on screen. */
-import {latentLabel,signalLabel,alertText} from './clinical-ui.js?v=0.2.2';
+import {latentLabel,signalLabel,alertText} from './clinical-ui.js?v=0.2.3';
 const safe=value=>String(value??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const definitions={
   bloodLoss:['Cumulative blood-volume loss as a fraction of the reference volume. In a prescribed forward simulation, this is a known scenario input.','累计失血量占参考血量的比例。对于设定失血的前向模拟，这是已知情景输入。'],

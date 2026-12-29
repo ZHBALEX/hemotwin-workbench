@@ -84,3 +84,13 @@ test('standalone import blocks non-JSON, unsafe metadata and missing-stage false
   const c=createReportFixture();c.stage.probabilities=null;c.stage.withheld=false;assert.equal(validateDashboardPayload(c).valid,false);
   const d=validateDashboardPayload(createReportFixture());assert.equal(d.data.provenance.importVerification,'structure-only');assert.equal(d.data.provenance.calibrationVerified,false);
 });
+
+
+test('a completed-run stop event is not backdated into earlier replay frames',()=>{
+  const result=simulate({bleedRateMlMin:80,durationMinutes:30});
+  assert.ok(result.diagnostics.stopReason);
+  const early=adaptModelResult(result,0);
+  const final=adaptModelResult(result,result.time.at(-1));
+  assert.equal(early.alerts.some(a=>a.id==='model-envelope'),false);
+  assert.equal(final.alerts.some(a=>a.id==='model-envelope'),true);
+});

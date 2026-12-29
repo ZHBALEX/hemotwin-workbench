@@ -37,7 +37,8 @@ export function historyPage(ctx) {
     const end=Array.isArray(r.time)&&r.time.length?r.time.at(-1):null;
     const source=dashboard?r.provenance?.label:r.provenance?.solver;
     const detail=dashboard?r.provenance?.reference:r.provenance?.version?`v${r.provenance.version}`:'';
-    const time=dashboard?e(r.clock??'—'):Number.isFinite(end)?`${e(fmt(end/60,1))} min`:'—';
+    const replay=Number.isFinite(run.time)?`${String(Math.floor(run.time/60)).padStart(2,'0')}:${String(Math.floor(run.time%60)).padStart(2,'0')}`:'—';
+    const time=dashboard?e(r.clock??'—'):`${tr('Replay','回放')} ${e(replay)}<div class="tiny muted">${tr('End','结束')} ${Number.isFinite(end)?e(fmt(end/60,1))+' min':'—'}</div>`;
     return `<tr><td><strong>${e(run.name??r.title??r.name??run.id)}</strong><div class="tiny muted">${e(source??'—')}${detail?` · ${e(detail)}`:''}</div></td><td class="mono">${e(saved)}</td><td>${dashboard?tr('Dashboard snapshot','界面快照'):tr('Model result','模型结果')}<div class="tiny muted">${e(dashboard?'clinical-1.0':r.kind??'1.0')}</div></td><td>${e(r.source??'—')}</td><td class="mono">${time}</td><td><div class="flex wrap">${button('load-run',tr('Open','打开'),'play','compact',`data-id="${e(run.id)}"`)}${button('delete-run',tr('Delete','删除'),'trash','compact danger',`data-id="${e(run.id)}"`)}</div></td></tr>`;
   }).join('');
   const actions=button('compare-runs',tr('Compare latest two','比较最近两次'),'compare','',history.length<2?'disabled':'')+button('save-run',tr('Save current','保存当前'),'save','primary');

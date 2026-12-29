@@ -2,11 +2,11 @@ import {SCENARIOS,DEFAULT_PARAMETERS,simulate,sampleAt,buildWaveforms,isAbpMissi
 import {validateModelResult,createTemplate,MAX_FILE_BYTES} from './contracts.js';
 import {icon} from './icons.js';
 import {drawWave,drawTrajectory,sparkline} from './charts.js';
-import {VascularView} from './vascular-view.js?v=0.2.2';
-import {registryPage,historyPage,guidePage,aboutPage} from './aux-pages.js?v=0.2.2';
-import {CLINICAL_FIXTURES,createReportFixture,adaptModelResult,validateDashboardPayload} from './clinical-data.js?v=0.2.2';
-import {dashboardPage,signalRows,trajectorySVG,latentLabel,signalLabel} from './clinical-ui.js?v=0.2.2';
-import {clinicalDetail} from './clinical-details.js?v=0.2.2';
+import {VascularView} from './vascular-view.js?v=0.2.3';
+import {registryPage,historyPage,guidePage,aboutPage} from './aux-pages.js?v=0.2.3';
+import {CLINICAL_FIXTURES,createReportFixture,adaptModelResult,validateDashboardPayload} from './clinical-data.js?v=0.2.3';
+import {dashboardPage,signalRows,trajectorySVG,latentLabel,signalLabel} from './clinical-ui.js?v=0.2.3';
+import {clinicalDetail} from './clinical-details.js?v=0.2.3';
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=(v,d=0)=>typeof v==='number'&&Number.isFinite(v)?v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
@@ -36,7 +36,7 @@ let scenes=[],renderObserver=null,chartMapping=null,toastTimer,playingTimer=null
 function dispose(){scenes.forEach(s=>s.dispose());scenes=[];renderObserver?.disconnect();renderObserver=null;}
 function toast(message){const el=$('#toast');el.textContent=message;el.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('visible'),4500)}
 function button(action,label,ico,kind='',extra=''){return `<button class="btn ${kind}" data-action="${action}" ${extra}>${ico?icon(ico):''}${label}</button>`}
-function footer(){return `<footer class="footer"><span class="flex"><span class="dot"></span>${sourceDescription()} · ${tr('Research prototype · Not for clinical use','科研原型 · 不用于临床决策')}</span><span>HemoTwin / v0.2.2 <span class="muted">&nbsp;·&nbsp; 0D + 1D + 3D</span></span></footer><style media="print">.page:after{content:"HemoTwin research prototype. Data source and model version are declared in provenance. No established clinical performance."}</style>`}
+function footer(){return `<footer class="footer"><span class="flex"><span class="dot"></span>${sourceDescription()} · ${tr('Research prototype · Not for clinical use','科研原型 · 不用于临床决策')}</span><span>HemoTwin / v0.2.3 <span class="muted">&nbsp;·&nbsp; 0D + 1D + 3D</span></span></footer><style media="print">.page:after{content:"HemoTwin research prototype. Data source and model version are declared in provenance. No established clinical performance."}</style>`}
 function header(title,subtitle,actions=''){return `<div class="page-head"><div><h1>${title}</h1><p>${subtitle}</p></div><div class="head-buttons">${actions}</div></div>`}
 function route(){const r=location.hash.replace('#','').split('?')[0];state.route=navItems.some(x=>x[0]===r)?r:'overview';render();}
 function go(r){if(state.route===r)render();else location.hash=r}
@@ -44,7 +44,7 @@ function render(){
   dispose();const active=navItems.find(x=>x[0]===state.route);document.documentElement.lang=state.lang==='zh'?'zh-CN':'en';document.title=`HemoTwin — ${tr(active[2],active[3])}`;
   const ctx={state,tr,esc,fmt,icon,button,header,REPO};
   const pages={overview,scenarios:scenariosPage,studio:studioPage,registry:()=>registryPage(ctx),history:()=>historyPage(ctx),guide:()=>guidePage(ctx),about:()=>aboutPage(ctx)};
-  $('#app').innerHTML=`<header class="app-header"><a href="#overview" class="app-brand" aria-label="HemoTwin home">HemoTwin</a><span class="app-title">${tr('Cardiovascular digital twin','心血管数字孪生')}</span><span class="app-source">${sourceBadge()}</span><div class="app-actions">${button('go-registry',tr('Import','导入'),'upload')}${button('save-run',tr('Save','保存'),'save')}${button('export-menu',tr('Export','导出'),'download')}<button class="lang" data-action="language" aria-label="Switch language">${state.lang==='zh'?'EN':'中文'}</button><a class="icon-button hide-phone" href="${REPO}" target="_blank" rel="noopener" aria-label="GitHub repository">${icon('git')}</a></div></header><nav class="app-tabs" aria-label="${tr('Main navigation','主导航')}">${navItems.map(n=>`<a href="#${n[0]}" class="${state.route===n[0]?'active':''}" ${state.route===n[0]?'aria-current="page"':''}>${tr(n[2],n[3])}</a>`).join('')}<span class="tab-extra">${tr('Research interface · v0.2.2','研究界面 · v0.2.2')}</span></nav><main id="main" class="app-page ${state.route==='overview'?'overview-page':''} ${state.route==='studio'&&state.studioDirty?'studio-stale':''}">${pages[state.route]()}${state.route==='overview'?'':footer()}</main>`;
+  $('#app').innerHTML=`<header class="app-header"><a href="#overview" class="app-brand" aria-label="HemoTwin home">HemoTwin</a><span class="app-title">${tr('Cardiovascular digital twin','心血管数字孪生')}</span><span class="app-source">${sourceBadge()}</span><div class="app-actions">${button('go-registry',tr('Import','导入'),'upload')}${button('save-run',tr('Save','保存'),'save')}${button('export-menu',tr('Export','导出'),'download')}<button class="lang" data-action="language" aria-label="Switch language">${state.lang==='zh'?'EN':'中文'}</button><a class="icon-button hide-phone" href="${REPO}" target="_blank" rel="noopener" aria-label="GitHub repository">${icon('git')}</a></div></header><nav class="app-tabs" aria-label="${tr('Main navigation','主导航')}">${navItems.map(n=>`<a href="#${n[0]}" class="${state.route===n[0]?'active':''}" ${state.route===n[0]?'aria-current="page"':''}>${tr(n[2],n[3])}</a>`).join('')}<span class="tab-extra">${tr('Research interface · v0.2.3','研究界面 · v0.2.3')}</span></nav><main id="main" class="app-page ${state.route==='overview'?'overview-page':''} ${state.route==='studio'&&state.studioDirty?'studio-stale':''}">${pages[state.route]()}${state.route==='overview'?'':footer()}</main>`;
   attachPage();
 }
 function fixtureTitle(id){return ({'report-dropout':tr('Figure 1 · ABP signal lost','图 1 · 动脉压信号丢失'),stable:tr('Stable observation','稳定观测'),progression:tr('Progressing hemorrhage','失血进展'),'source-control':tr('Loss input stopped','停止失血输入'),'signal-restored':tr('ABP signal restored','动脉压信号恢复')})[id]||id}

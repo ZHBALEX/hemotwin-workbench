@@ -1,6 +1,6 @@
 # HemoTwin
 
-[在线界面](https://zhbalex.github.io/hemotwin-workbench/?v=0.2.2) · [设计对照](docs/DESIGN_REVIEW.md) · [模型接入](docs/PLUGIN_GUIDE.md) · [数值说明](docs/NUMERICS.md)
+[在线界面](https://zhbalex.github.io/hemotwin-workbench/?v=0.2.3) · [设计对照](docs/DESIGN_REVIEW.md) · [模型接入](docs/PLUGIN_GUIDE.md) · [数值说明](docs/NUMERICS.md)
 
 心血管数字孪生的研究界面原型。主屏按用户提供的进度报告 Figure 1 排列，控件、字体和科研图表样式参考 [PILOT](https://github.com/ZHBALEX/PILOT/blob/main/docs/STYLE.md)。
 

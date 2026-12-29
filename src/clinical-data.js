@@ -172,7 +172,7 @@ export function adaptModelResult(result,currentTime=600){
   const clock=`${String(Math.floor(now/60)).padStart(2,'0')}:${String(Math.floor(now%60)).padStart(2,'0')}`;
   const alerts=[{id:'no-posterior',time:clock,level:'info',category:'Model availability',message:'Stage probabilities and uncertainty were not supplied; unavailable fields are withheld.'}];
   if(abpMissing)alerts.unshift({id:'missing-abp',time:clock,level:'warning',category:'Data quality',message:'ABP is unavailable at this time; the signal gap is preserved.'});
-  if(result.diagnostics?.stopReason)alerts.push({id:'model-envelope',time:clock,level:'warning',category:'Model availability',message:result.diagnostics.stopReason});
+  if(result.diagnostics?.stopReason&&now>=result.time.at(-1)-1e-6)alerts.push({id:'model-envelope',time:clock,level:'warning',category:'Model availability',message:result.diagnostics.stopReason});
   return {schemaVersion:DASHBOARD_SCHEMA_VERSION,id:result.id??'model-result',title:result.name??'Model result',
     source:result.source==='synthetic'?'synthetic-forward-model':'imported-model-result',method:'available-output-adapter',clock,
     provenance:{label:result.source==='synthetic'?'Synthetic forward-model outputs · unvalidated demonstrator':'Imported model results · author-supplied provenance',
