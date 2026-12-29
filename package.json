@@ -1,0 +1,1 @@
+{"name":"hemotwin-workbench","version":"0.1.0","private":true,"type":"module","description":"Synthetic cardiovascular research workbench","scripts":{"start":"python3 -m http.server 8080 --bind 127.0.0.1","test":"node --test tests/*.test.mjs","build":"node scripts/build.mjs"},"engines":{"node":">=20"}}

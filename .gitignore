@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*
+node_modules/
+dist/
+backend/data/
+backend/.data/
+playwright-report/
+test-results/
+.DS_Store
+*.pdf
+*.pem
+*.key

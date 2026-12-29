@@ -1,0 +1,17 @@
+{
+  "id": "my-demo-v1",
+  "name": "My synthetic circulation example",
+  "version": "1.0.0",
+  "kind": "coupled",
+  "description": "An educational example using the built-in forward model; not a validated patient model.",
+  "adapter": "demo",
+  "defaultParameters": {
+    "scenarioId": "hemorrhage",
+    "durationMinutes": 30,
+    "heartRateBaseline": 72,
+    "initialBloodVolumeMl": 5000,
+    "bleedRateMlMin": 40,
+    "resistanceFactor": 1,
+    "complianceFactor": 1
+  }
+}

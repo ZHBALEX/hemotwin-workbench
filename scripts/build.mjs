@@ -1,0 +1,11 @@
+import {mkdir,rm,cp,readFile,access} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+import path from 'node:path';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const out=path.join(root,'dist');
+await rm(out,{recursive:true,force:true});await mkdir(out,{recursive:true});
+for(const name of ['index.html','src','assets','examples','.nojekyll'])await cp(path.join(root,name),path.join(out,name),{recursive:true});
+for(const name of ['app.js','engine.js','contracts.js','charts.js','vascular-view.js','aux-pages.js'])await access(path.join(out,'src',name));
+const html=await readFile(path.join(out,'index.html'),'utf8');
+if(!html.includes('./src/app.js'))throw new Error('Missing app entry point');
+console.log('Static website assembled in dist/. Backend, local data and reports are excluded.');
