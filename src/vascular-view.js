@@ -245,7 +245,7 @@ export class VascularView {
       palette = [[79, 145, 190], [48, 180, 178], [84, 207, 182]];
     } else if (this.mode === 'geometry') {
       value = 0.5;
-      palette = [[83, 155, 165], [111, 185, 190], [142, 206, 206]];
+      palette = [[132, 132, 132], [169, 169, 169], [202, 202, 202]];
     } else {
       // A branch bulk-flow illustration, not velocity at the vessel wall.
       value = clamp((0.16 / vertex.radius) ** 2 * vessel.fraction * this.flow / 10, 0, 1);
@@ -262,24 +262,9 @@ export class VascularView {
     this.scale = Math.min(w / 3.8, h / (this.compact ? 4.7 : 4.65)) * this.zoom;
     c.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
     c.clearRect(0, 0, w, h);
-    const background = c.createRadialGradient(w * 0.51, h * 0.42, 0, w * 0.5, h * 0.5, Math.max(w, h) * 0.65);
-    background.addColorStop(0, '#edf8f7');
-    background.addColorStop(0.68, '#f6fafb');
-    background.addColorStop(1, '#f9fbfc');
-    c.fillStyle = background;
+    // Neutral PILOT canvas: reserve colour for explicitly selected field modes.
+    c.fillStyle = '#ffffff';
     c.fillRect(0, 0, w, h);
-    const grid = this.compact ? 28 : 36;
-    c.fillStyle = 'rgba(85,139,151,0.13)';
-    for (let x = grid / 2; x < w; x += grid) for (let y = grid / 2; y < h; y += grid) {
-      c.beginPath(); c.arc(x, y, 0.65, 0, TAU); c.fill();
-    }
-    c.save();
-    c.translate(w / 2, h * 0.91);
-    c.scale(1, 0.12);
-    const glow = c.createRadialGradient(0, 0, 0, 0, 0, h * 0.31);
-    glow.addColorStop(0, 'rgba(51,134,145,0.11)');
-    glow.addColorStop(1, 'rgba(51,134,145,0)');
-    c.fillStyle = glow; c.beginPath(); c.arc(0, 0, h * 0.31, 0, TAU); c.fill(); c.restore();
 
     const light = norm([-0.5, 0.8, 1.5]);
     const verts = this.mesh.vertices.map(v => {

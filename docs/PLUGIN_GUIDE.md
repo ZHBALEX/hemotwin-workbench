@@ -1,5 +1,14 @@
 # 模型接入与本地后台
 
+## 临床五区快照（v0.2）
+
+主屏新增独立格式 `schemaVersion: "clinical-1.0"`，模板在 `examples/dashboard-template.json`。前端的导入入口同时识别原始模型结果 `1.0` 和五区快照 `clinical-1.0`。后者包含四路 signals、stage、八个 latents、trajectory、alerts 以及 source/method/provenance/clock。
+
+`stage.probabilities` 为三个 0–1 份额或 null；未知概率不可写成零。`interval90` 为 [low, high] 或 null；必须包含点估计。轨迹数组共用 `timeMinutes`，50% 区间嵌在 90% 区间内。缺测输入和不适用的预测位置保留 null。明确写出真实方法和校准状态；模板中的 designer-authored 必须按实际来源修改。
+
+此格式目前用于网页导入、保存、比较和导出。Python 后台的任务结果合同仍是 `1.0`，不会把临床显示快照当成求解器的原始数值结果。接入实际估计器时，可先离线导出五区快照；若需要在线返回该合同，应另行扩展后台适配器和测试。不要将界面快照提交给现有 replay 注册接口。
+
+
 这个项目有两条可独立使用的路径：GitHub Pages 中的完整前端 demo，以及在你自己电脑上运行的 Python 模型后台。GitHub Pages 只托管静态网页，不会运行 Python、MPI 或三维 CFD。前端默认使用合成数据和浏览器内的教学求解器，不需要后台。
 
 ## 1. 先把现有结果放进来：最快的路径
