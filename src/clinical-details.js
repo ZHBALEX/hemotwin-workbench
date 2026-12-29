@@ -1,5 +1,5 @@
 /** Definitions are available on demand, while all required fields remain on screen. */
-import {latentLabel,signalLabel,alertText} from './clinical-ui.js?v=0.2.1';
+import {latentLabel,signalLabel,alertText} from './clinical-ui.js?v=0.2.2';
 const safe=value=>String(value??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const definitions={
   bloodLoss:['Cumulative blood-volume loss as a fraction of the reference volume. In a prescribed forward simulation, this is a known scenario input.','累计失血量占参考血量的比例。对于设定失血的前向模拟，这是已知情景输入。'],
@@ -17,7 +17,7 @@ export function clinicalDetail(data,kind,index,tr){
   const sourceLine=`<p class="source-note">${illustrative?tr('Designer-authored display data. Probability shares and interval labels do not establish calibration or statistical coverage.','设计者编写的界面演示数据。概率份额和区间标签不代表已校准或已验证的统计覆盖率。'):tr('The dashboard displays supplied results; import validates structure and does not validate the originating model.','界面显示来源提供的结果；导入检查验证数据结构，不验证来源模型。')}</p>`;
   if(kind==='latent'){
     const item=data.latents[index];if(!item)return null;
-    return {title:latentLabel(item,tr),body:`<p>${safe(tr(...(definitions[item.id]||['Definition must be supplied by the model.','定义需由模型提供。'])))}</p><dl>${row(tr('Value','数值'),`${item.estimate??'—'} ${item.unit}`)}${row(tr('90% interval','90% 区间'),item.interval90?item.interval90.join(' – '):tr('Not supplied','未提供'))}${row(tr('Interval method','区间来源'),item.intervalMethod||'—')}${row(tr('Display scale','显示标度'),item.domain.join(' – '))}${row(tr('Identifiability','可辨识性'),item.id==='oxygenDebt'?tr('Weak / not established','弱／尚未建立'):tr('Not established by this display','本界面不提供可辨识性结论'))}</dl>${sourceLine}`};
+    return {title:latentLabel(item,tr),body:`<p>${safe(tr(...(definitions[item.id]||['Definition must be supplied by the model.','定义需由模型提供。'])))}</p><dl>${row(tr('Value','数值'),`${item.estimate??'—'} ${item.unit}`)}${row(tr('90% interval','90% 区间'),item.interval90?item.interval90.join(' – '):tr('Not supplied','未提供'))}${row(tr('Interval method','区间来源'),item.intervalMethod||'—')}${row(tr('Display scale','显示标度'),item.domain.join(' – '))}${row(tr('Identifiability','可辨识性'),item.estimate===null?tr('Not estimated','未估计'):item.id==='oxygenDebt'&&/weak/i.test(item.identifiability||'')?tr('Weak / not established','弱／尚未建立'):(item.identifiability||tr('Not supplied','未提供')))}</dl>${sourceLine}`};
   }
   if(kind==='signal'){
     const signal=data.signals[index];if(!signal)return null;

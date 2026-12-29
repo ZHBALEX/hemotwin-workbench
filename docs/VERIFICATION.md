@@ -6,15 +6,27 @@ This record covers software behavior in the research demo. It does not establish
 
 ## Automated checks
 
-`node --test tests/engine.test.mjs`: **10 passed, 0 failed**.
+`node --test tests/*.test.mjs`: **18 passed, 0 failed** (10 numerical/contract checks and 8 clinical-display data checks).
 
 Coverage includes the no-loss equilibrium, remaining-plus-lost volume conservation, stopping loss without restoring volume, finite outputs, the teaching model's termination envelope, missing ABP intervals, null preservation, result-contract validation, metadata filtering, and invalid numerical inputs.
+
+The eight display checks cover the report’s readable point values, missing history, nested authored intervals, the ABP-restoration fixture, CO consistency outside the reference figure, missing model outputs, no extrapolation outside supplied times, and invalid import rejection.
 
 `python -m unittest discover -s tests -p 'test_backend.py' -v`: **7 passed, 0 failed**.
 
 Coverage includes registry persistence, replay jobs, duplicate identifiers, immutable replay inputs, invalid units and arrays, trusted adapter selection, origin restrictions, explicit job failure, and a real job invoking the shared JavaScript teaching engine through Node.js. The HTTP tests use an in-process FastAPI test client; they do not demonstrate availability of a public backend.
 
-## Live GitHub Pages checks
+## Report-layout redesign: live browser checks
+
+The v0.2 dashboard was opened on GitHub Pages and inspected visually against the report layout. The four main panels and persistent alerts fit in one desktop viewport. The following were verified in the live interface:
+
+- Four signal channels, three stage shares and all eight latent-state fields are visible.
+- ABP loss is shown as a hatched gap.
+- Restoring ABP switches to the authored recovery snapshot: pressure appears, the stage shares change and intervals narrow.
+- Clicking CO opens its definition and exact value (5.664 in the restored fixture).
+- Reverting to ABP loss restores the report-reference display.
+
+## Earlier v0.1 numerical-workbench checks
 
 The deployed website was opened in a browser and the following controls were exercised:
 

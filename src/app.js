@@ -2,11 +2,11 @@ import {SCENARIOS,DEFAULT_PARAMETERS,simulate,sampleAt,buildWaveforms,isAbpMissi
 import {validateModelResult,createTemplate,MAX_FILE_BYTES} from './contracts.js';
 import {icon} from './icons.js';
 import {drawWave,drawTrajectory,sparkline} from './charts.js';
-import {VascularView} from './vascular-view.js?v=0.2.1';
-import {registryPage,historyPage,guidePage,aboutPage} from './aux-pages.js?v=0.2.1';
-import {CLINICAL_FIXTURES,createReportFixture,adaptModelResult,validateDashboardPayload} from './clinical-data.js?v=0.2.1';
-import {dashboardPage,signalRows,trajectorySVG,latentLabel,signalLabel} from './clinical-ui.js?v=0.2.1';
-import {clinicalDetail} from './clinical-details.js?v=0.2.1';
+import {VascularView} from './vascular-view.js?v=0.2.2';
+import {registryPage,historyPage,guidePage,aboutPage} from './aux-pages.js?v=0.2.2';
+import {CLINICAL_FIXTURES,createReportFixture,adaptModelResult,validateDashboardPayload} from './clinical-data.js?v=0.2.2';
+import {dashboardPage,signalRows,trajectorySVG,latentLabel,signalLabel} from './clinical-ui.js?v=0.2.2';
+import {clinicalDetail} from './clinical-details.js?v=0.2.2';
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=(v,d=0)=>typeof v==='number'&&Number.isFinite(v)?v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
@@ -36,7 +36,7 @@ let scenes=[],renderObserver=null,chartMapping=null,toastTimer,playingTimer=null
 function dispose(){scenes.forEach(s=>s.dispose());scenes=[];renderObserver?.disconnect();renderObserver=null;}
 function toast(message){const el=$('#toast');el.textContent=message;el.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('visible'),4500)}
 function button(action,label,ico,kind='',extra=''){return `<button class="btn ${kind}" data-action="${action}" ${extra}>${ico?icon(ico):''}${label}</button>`}
-function footer(){return `<footer class="footer"><span class="flex"><span class="dot"></span>${sourceDescription()} · ${tr('Research prototype · Not for clinical use','科研原型 · 不用于临床决策')}</span><span>HemoTwin / v0.2.1 <span class="muted">&nbsp;·&nbsp; 0D + 1D + 3D</span></span></footer><style media="print">.page:after{content:"HemoTwin research prototype. Data source and model version are declared in provenance. No established clinical performance."}</style>`}
+function footer(){return `<footer class="footer"><span class="flex"><span class="dot"></span>${sourceDescription()} · ${tr('Research prototype · Not for clinical use','科研原型 · 不用于临床决策')}</span><span>HemoTwin / v0.2.2 <span class="muted">&nbsp;·&nbsp; 0D + 1D + 3D</span></span></footer><style media="print">.page:after{content:"HemoTwin research prototype. Data source and model version are declared in provenance. No established clinical performance."}</style>`}
 function header(title,subtitle,actions=''){return `<div class="page-head"><div><h1>${title}</h1><p>${subtitle}</p></div><div class="head-buttons">${actions}</div></div>`}
 function route(){const r=location.hash.replace('#','').split('?')[0];state.route=navItems.some(x=>x[0]===r)?r:'overview';render();}
 function go(r){if(state.route===r)render();else location.hash=r}
@@ -44,7 +44,7 @@ function render(){
   dispose();const active=navItems.find(x=>x[0]===state.route);document.documentElement.lang=state.lang==='zh'?'zh-CN':'en';document.title=`HemoTwin — ${tr(active[2],active[3])}`;
   const ctx={state,tr,esc,fmt,icon,button,header,REPO};
   const pages={overview,scenarios:scenariosPage,studio:studioPage,registry:()=>registryPage(ctx),history:()=>historyPage(ctx),guide:()=>guidePage(ctx),about:()=>aboutPage(ctx)};
-  $('#app').innerHTML=`<header class="app-header"><a href="#overview" class="app-brand" aria-label="HemoTwin home">HemoTwin</a><span class="app-title">${tr('Cardiovascular digital twin','心血管数字孪生')}</span><span class="app-source">${sourceBadge()}</span><div class="app-actions">${button('go-registry',tr('Import','导入'),'upload')}${button('save-run',tr('Save','保存'),'save')}${button('export-menu',tr('Export','导出'),'download')}<button class="lang" data-action="language" aria-label="Switch language">${state.lang==='zh'?'EN':'中文'}</button><a class="icon-button hide-phone" href="${REPO}" target="_blank" rel="noopener" aria-label="GitHub repository">${icon('git')}</a></div></header><nav class="app-tabs" aria-label="${tr('Main navigation','主导航')}">${navItems.map(n=>`<a href="#${n[0]}" class="${state.route===n[0]?'active':''}" ${state.route===n[0]?'aria-current="page"':''}>${tr(n[2],n[3])}</a>`).join('')}<span class="tab-extra">${tr('Research interface · v0.2.1','研究界面 · v0.2.1')}</span></nav><main id="main" class="app-page ${state.route==='overview'?'overview-page':''} ${state.route==='studio'&&state.studioDirty?'studio-stale':''}">${pages[state.route]()}${state.route==='overview'?'':footer()}</main>`;
+  $('#app').innerHTML=`<header class="app-header"><a href="#overview" class="app-brand" aria-label="HemoTwin home">HemoTwin</a><span class="app-title">${tr('Cardiovascular digital twin','心血管数字孪生')}</span><span class="app-source">${sourceBadge()}</span><div class="app-actions">${button('go-registry',tr('Import','导入'),'upload')}${button('save-run',tr('Save','保存'),'save')}${button('export-menu',tr('Export','导出'),'download')}<button class="lang" data-action="language" aria-label="Switch language">${state.lang==='zh'?'EN':'中文'}</button><a class="icon-button hide-phone" href="${REPO}" target="_blank" rel="noopener" aria-label="GitHub repository">${icon('git')}</a></div></header><nav class="app-tabs" aria-label="${tr('Main navigation','主导航')}">${navItems.map(n=>`<a href="#${n[0]}" class="${state.route===n[0]?'active':''}" ${state.route===n[0]?'aria-current="page"':''}>${tr(n[2],n[3])}</a>`).join('')}<span class="tab-extra">${tr('Research interface · v0.2.2','研究界面 · v0.2.2')}</span></nav><main id="main" class="app-page ${state.route==='overview'?'overview-page':''} ${state.route==='studio'&&state.studioDirty?'studio-stale':''}">${pages[state.route]()}${state.route==='overview'?'':footer()}</main>`;
   attachPage();
 }
 function fixtureTitle(id){return ({'report-dropout':tr('Figure 1 · ABP signal lost','图 1 · 动脉压信号丢失'),stable:tr('Stable observation','稳定观测'),progression:tr('Progressing hemorrhage','失血进展'),'source-control':tr('Loss input stopped','停止失血输入'),'signal-restored':tr('ABP signal restored','动脉压信号恢复')})[id]||id}
@@ -108,11 +108,11 @@ function saveRun(){
   state.history.unshift(item);state.history=state.history.slice(0,8);const saved=store('history',state.history);
   toast(saved?tr('Snapshot saved.','快照已保存。'):tr('Saved in memory; export before closing.','已保存到当前内存，请在关闭前导出。'));if(state.route==='history')render();
 }
-function setResult(result,{origin='imported',navigate=true}={}){
+function setResult(result,{origin='imported',navigate=true,time=null}={}){
   const checked=validateModelResult(result);
   if(!checked.valid)throw new Error(checked.errors.join(' · '));
   stopPlayback();state.result=checked.data;state.resultOrigin=origin;state.clinicalFixtureId=null;state.dashboardPayload=null;state.studioDirty=false;resultRevision++;
-  state.time=clamp(Math.min(600,state.result.time.at(-1)),state.result.time[0],state.result.time.at(-1));
+  state.time=clamp(finite(time)?time:Math.min(600,state.result.time.at(-1)),state.result.time[0],state.result.time.at(-1));
   // The editor starts a new teaching run; external parameters stay on the result itself.
   state.parameters={...DEFAULT_PARAMETERS};
   if(navigate)go('overview');else render();
@@ -199,7 +199,7 @@ function exportClinicalCSV(){
 function compareClinicalRuns(){
   const runs=state.history.slice(0,2);if(runs.length<2){toast(tr('Save two snapshots first.','请先保存两份快照。'));return}
   const data=runs.map(r=>r.dashboard||adaptModelResult(r.result,r.time??r.result.time.at(-1)));
-  showModal(tr('Snapshot comparison','快照比较'),`<p class="small muted">${tr('Each column uses its own saved snapshot time. Values are compared as supplied.','每列采用各自保存的快照时刻，按来源提供的数值比较。')}</p><table class="definition-table"><thead><tr><th>${tr('Quantity','量')}</th>${runs.map((r,i)=>`<th>${esc(r.name)}<br><span class="muted">${esc(data[i].clock)}</span></th>`).join('')}</tr></thead><tbody>${data[0].latents.map((item,index)=>`<tr><td>${esc(latentLabel(item,tr))} · ${esc(item.unit)}</td>${data.map(d=>`<td>${fmt(d.latents[index].estimate,['reserve','perfusionIndex'].includes(item.id)?2:item.id==='cardiacOutput'?1:0)}</td>`).join('')}</tr>`).join('')}</tbody></table>`);
+  showModal(tr('Snapshot comparison','快照比较'),`<p class="small muted">${tr('Each column uses its own saved snapshot time. Values are compared as supplied.','每列采用各自保存的快照时刻，按来源提供的数值比较。')}</p><table class="definition-table"><thead><tr><th>${tr('Quantity','量')}</th>${runs.map((r,i)=>`<th>${esc(r.name)}<br><span class="muted">${esc(data[i].clock)}</span></th>`).join('')}</tr></thead><tbody>${data[0].latents.map((item,index)=>`<tr><td>${esc(latentLabel(item,tr))} · ${esc(item.unit)}</td>${data.map(d=>`<td>${fmt(d.latents.find(value=>value.id===item.id)?.estimate,['reserve','perfusionIndex'].includes(item.id)?2:item.id==='cardiacOutput'?1:0)}</td>`).join('')}</tr>`).join('')}</tbody></table>`);
 }
 document.addEventListener('click',async e=>{const el=e.target.closest('[data-action]');if(!el||el.disabled)return;const action=el.dataset.action;try{switch(action){
 case 'clinical-play':clinicalPlay();break;
@@ -228,7 +228,7 @@ case 'run-model':runSimulation();break;case 'reset-parameters':loadScenario(stat
 case 'reset-view':scenes.forEach(s=>s.reset());break;case 'quality':qualityDialog();break;
 case 'model-note':showModal(tr('0D model assumption','0D 模型假设'),`<p class="notice">${tr('The pump follows an illustrative heart-rate and filling-dependent stroke-volume law. Arterial and venous pressures come from compliant storage. Peripheral resistance transfers volume between them; prescribed loss removes venous volume. This is a forward teaching model, not a calibrated patient twin.','泵流量采用示意性的心率和充盈相关每搏量规律。动静脉压力来自顺应性储容，外周阻力控制两者间血量传递，设定失血从静脉储容中移除。这是前向教学模型，不是已校准的患者数字孪生。')}</p><a class="btn" style="margin-top:15px" href="${REPO}/blob/main/docs/NUMERICS.md" target="_blank" rel="noopener">${tr('Read equations and assumptions','阅读方程与假设')} ↗</a>`);break;
 case 'save-run':saveRun();break;case 'compare-runs':compareRuns();break;
-case 'load-run':{const r=state.history.find(x=>x.id===el.dataset.id);if(r?.dashboard)selectDashboard(r.dashboard);else if(r)setResult(r.result,{origin:'saved'});break}
+case 'load-run':{const r=state.history.find(x=>x.id===el.dataset.id);if(r?.dashboard)selectDashboard(r.dashboard);else if(r)setResult(r.result,{origin:'saved',time:r.time});break}
 case 'delete-run':state.history=state.history.filter(x=>x.id!==el.dataset.id);store('history',state.history);render();break;
 case 'load-import':{const r=state.imports.find(x=>x.id===el.dataset.id);if(r)setResult(r);break}
 case 'remove-import':state.imports=state.imports.filter(x=>x.id!==el.dataset.id);store('imports',state.imports);render();break;
