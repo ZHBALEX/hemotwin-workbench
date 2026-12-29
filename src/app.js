@@ -3,7 +3,7 @@ import {validateModelResult,createTemplate,MAX_FILE_BYTES} from './contracts.js'
 import {icon} from './icons.js';
 import {drawWave,drawTrajectory,sparkline} from './charts.js';
 import {VascularView} from './vascular-view.js';
-import {registryPage,historyPage,guidePage,aboutPage} from './aux-pages.js';
+import {registryPage,historyPage,guidePage,aboutPage} from './aux-pages.js?v=0.1.1';
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=(v,d=0)=>typeof v==='number'&&Number.isFinite(v)?v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
@@ -32,7 +32,7 @@ let scenes=[],renderObserver=null,chartMapping=null,toastTimer,playingTimer=null
 function dispose(){scenes.forEach(s=>s.dispose());scenes=[];renderObserver?.disconnect();renderObserver=null;}
 function toast(message){const el=$('#toast');el.textContent=message;el.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('visible'),4500)}
 function button(action,label,ico,kind='',extra=''){return `<button class="btn ${kind}" data-action="${action}" ${extra}>${ico?icon(ico):''}${label}</button>`}
-function footer(){return `<footer class="footer"><span class="flex"><span class="dot"></span>${sourceDescription()} · ${tr('Research prototype · Not for clinical use','科研原型 · 不用于临床决策')}</span><span>HemoTwin / v0.1.0 <span class="muted">&nbsp;·&nbsp; 0D + 1D + 3D</span></span></footer><style media="print">.page:after{content:"HemoTwin research prototype. Data source and model version are declared in provenance. No established clinical performance."}</style>`}
+function footer(){return `<footer class="footer"><span class="flex"><span class="dot"></span>${sourceDescription()} · ${tr('Research prototype · Not for clinical use','科研原型 · 不用于临床决策')}</span><span>HemoTwin / v0.1.1 <span class="muted">&nbsp;·&nbsp; 0D + 1D + 3D</span></span></footer><style media="print">.page:after{content:"HemoTwin research prototype. Data source and model version are declared in provenance. No established clinical performance."}</style>`}
 function header(title,subtitle,actions=''){return `<div class="page-head"><div><h1>${title}</h1><p>${subtitle}</p></div><div class="head-buttons">${actions}</div></div>`}
 function route(){const r=location.hash.replace('#','').split('?')[0];state.route=navItems.some(x=>x[0]===r)?r:'overview';render();}
 function go(r){if(state.route===r)render();else location.hash=r}
