@@ -51,7 +51,7 @@ function signalValue(signal) {
 export function signalRows(data,tr,phase=0) {
   return data.signals.map((signal,index)=>{
     const missing=signal.status==='missing'||signal.value===null;
-    return `<div class="clinical-signal ${missing?'unavailable':''}" style="--signal-color:${colors[signal.id]||'#ddd'}"><button class="signal-name" data-action="signal-detail" data-index="${index}" title="${text(signalLabel(signal,tr))}"><strong>${text(signal.label)}</strong><small>${text(signal.unit)}</small></button><div class="signal-trace" data-signal="${text(signal.id)}">${missing?`<div class="signal-missing"><span>${tr('Signal lost','信号丢失')}</span></div>`:waveformSvg(signal,phase)}</div><span class="signal-number">${signalValue(signal)}</span></div>`;
+    return `<div class="clinical-signal ${missing?'unavailable':''}" style="--signal-color:${colors[signal.id]||'#ddd'}"><button class="signal-name" data-action="signal-detail" data-index="${index}" title="${text(signalLabel(signal,tr))}"><strong>${text(signal.label)}</strong><small>${text(signal.unit)}</small></button><div class="signal-trace" data-signal="${text(signal.id)}">${missing?`<div class="signal-missing"><span>${signal.status==='missing'?tr('Signal lost','信号丢失'):tr('Not supplied','未提供')}</span></div>`:waveformSvg(signal,phase)}</div><span class="signal-number">${signalValue(signal)}</span></div>`;
   }).join('');
 }
 
@@ -112,12 +112,16 @@ export function forecastCrosses(data,reference) {
   return isNumber(ref)&&median.length>0&&median.some(v=>v<ref);
 }
 
+export function alertText(alert,field,tr) {
+  const categoryZh={'Scenario':'情景','Model availability':'模型可用性','Data quality':'数据质量','Model uncertainty':'模型不确定性','Threshold':'阈值','Model scope':'模型范围','Signal quality':'信号质量'};
+  const messageZh={'Arterial pressure signal restored.':'动脉压信号已恢复','Display constraints updated: stage label resumed and illustrative intervals narrowed.':'恢复阶段显示，演示区间收窄','Prior event: arterial pressure signal lost.':'历史事件：动脉压信号丢失','Prior event: stage withheld and illustrative intervals widened.':'历史事件：阶段暂缓，演示区间加宽','Prescribed loss input stopped; scenario remains under observation.':'设定失血输入已停止，继续观察情景','All observations are designer-authored scenario data.':'当前观测均为设计者编写的情景数据','Stage probabilities and uncertainty were not supplied; unavailable fields are withheld.':'未提供阶段概率与不确定性；相应字段保留为空','ABP is unavailable at this time; the signal gap is preserved.':'此时刻无可用动脉压，保留信号缺口','Arterial pressure signal lost.':'动脉压信号丢失','Stage withheld; illustrative intervals widened.':'阶段判定暂缓，演示区间加宽','MAP projection crosses display reference':'MAP 投影越过演示参考线'};
+  const raw=alert[field]||'';return tr(raw,(field==='category'?categoryZh:messageZh)[raw]||raw);
+}
+
 export function alertRows(data,tr) {
   const alerts=data.alerts||[];
   if(!alerts.length)return `<span class="no-alert">${tr('No active alerts in this snapshot.','当前快照没有活动警报。')}</span>`;
-  const categoryZh={'Data quality':'数据质量','Model uncertainty':'模型不确定性','Threshold':'阈值','Model scope':'模型范围','Signal quality':'信号质量'};
-  const messageZh={'Arterial pressure signal lost.':'动脉压信号丢失','Stage withheld; illustrative intervals widened.':'阶段判定暂缓，演示区间加宽','MAP projection crosses display reference':'MAP 投影越过演示参考线'};
-  return alerts.slice(0,2).map(alert=>`<button class="clinical-alert ${text(alert.level)}" data-action="clinical-alerts"><span class="alert-mark">${alert.level==='error'||alert.level==='critical'?'▲':'●'}</span><span class="alert-copy"><strong>${text(tr(alert.category,categoryZh[alert.category]||alert.category))}</strong><span>${text(tr(alert.message,messageZh[alert.message]||alert.message))}</span></span><time>${text(alert.time)}</time></button>`).join('');
+  return alerts.slice(0,2).map(alert=>`<button class="clinical-alert ${text(alert.level)}" data-action="clinical-alerts"><span class="alert-mark">${alert.level==='error'||alert.level==='critical'?'▲':'●'}</span><span class="alert-copy"><strong>${text(alertText(alert,'category',tr))}</strong><span>${text(alertText(alert,'message',tr))}</span></span><time>${text(alert.time)}</time></button>`).join('');
 }
 
 export function dashboardPage(ctx,data) {
